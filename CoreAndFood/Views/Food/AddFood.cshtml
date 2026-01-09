@@ -1,0 +1,35 @@
+﻿@using CoreAndFood.Data.Models
+@model UrunEkle
+@{
+    ViewData["Title"] = "AddFood";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>AddFood page</h1>
+
+<form class="form-group" action="AddFood" asp-controller="Food" method="post" enctype="multipart/form-data">
+    @Html.Label("FoodName")
+    @Html.TextBoxFor(x => x.FoodName, new { @class = "form-control" })
+    <br />
+    @Html.Label("Description")
+    @Html.TextBoxFor(x => x.Description, new { @class = "form-control" })
+    <br />
+    @Html.Label("Price")
+    @Html.TextBoxFor(x => x.Price, new { @class = "form-control" })
+    <br />
+    @Html.Label("Stock")
+    @Html.TextBoxFor(x => x.Stock, new { @class = "form-control" })
+    <br />
+    @Html.Label("Resim")
+    @* //@Html.TextBoxFor(x => x.ImageUrl, new { @class = "form-control" }) *@
+    <input type="file" name="ImageUrl" />
+
+    <br />
+    @Html.Label("CategoryName")
+    @Html.DropDownListFor(x => x.CategoryID, ((List<SelectListItem>)ViewBag.v1), new { @class = "form-control" })
+    <br />
+    <button class=" btn btn-primary mt-2">Kaydet</button>
+
+</form>
+
+

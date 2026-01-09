@@ -1,0 +1,34 @@
+﻿@using CoreAndFood.Data.Models
+@model Food
+@{
+    ViewData["Title"] = "FoodUpdate";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>FoodUpdate</h1>
+
+@using (Html.BeginForm("FoodUpdate", "Food", FormMethod.Post))
+{
+    @Html.Label("FoodID")
+    @Html.TextBoxFor(x => x.FoodID, new { @class = "form-control" })
+    <br />
+    @Html.Label("FoodName")
+    @Html.TextBoxFor(x => x.FoodName, new { @class = "form-control" })
+    <br />
+    @Html.Label("Description")
+    @Html.TextBoxFor(x => x.Description, new { @class = "form-control" })
+    <br />
+    @Html.Label("Price")
+    @Html.TextBoxFor(x => x.Price, new { @class = "form-control" })
+    <br />
+    @Html.Label("Stock")
+    @Html.TextBoxFor(x => x.Stock, new { @class = "form-control" })
+    <br />
+    @Html.Label("ImageUrl")
+    @Html.TextBoxFor(x => x.ImageUrl, new { @class = "form-control" })
+    <br />
+    @Html.Label("CategoryName")
+    @Html.DropDownListFor(x => x.CategoryID, ((List<SelectListItem>)ViewBag.v1), new { @class = "form-control" })
+    <br />
+    <button class=" btn btn-primary mt-2">Kaydet</button>
+}

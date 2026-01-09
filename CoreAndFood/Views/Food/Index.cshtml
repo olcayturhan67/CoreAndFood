@@ -1,0 +1,42 @@
+﻿@using X.PagedList; @*pagedlist değerleri burda eklenmezse sayfalama butonu gelmez*@
+@using X.PagedList.Mvc.Core;
+@using CoreAndFood.Data.Models
+@model IPagedList<Food>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>FoodList</h1>
+<table class="table table-hover mt-3 justify-content-center">
+    <tr>
+        <th>ID</th>
+        <th>FoodName</th>
+        <th>CategoryName</th>
+        <th>Price </th>
+        <th>Stock </th>
+        <th>Delete</th>
+        <th>Update</th>
+        <th>Details</th>
+
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <th>@x.FoodID</th>
+            <td>@x.FoodName</td>
+            <td>@x.category.CategoryName</td>
+            <td>@x.Price</td>
+            <td>@x.Stock</td>
+            <td><a class="btn btn-danger" href="/Food/DeletedFood/@x.FoodID">Delete</a></td>
+            <td><a class="btn btn-success" href="/Food/FoodGet/@x.FoodID">Update</a></td>
+            <td><a class="btn btn-infa" href="#">Details</a></td>
+        </tr>
+
+    }
+</table>
+<div class="d-flex justify-content-center ml-3">
+    @Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new { page }))@*sayfalma kiçin kullanılır html halperile birlikte*@
+</div>
+<a class="btn btn-primary" href="/Food/AddFood">New Food</a>
+
